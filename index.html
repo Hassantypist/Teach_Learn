@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Teach_Learn connects teachers and students.">
+  <title>Teach_Learn</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <div class="brand"><span class="brand-mark">TL</span><span class="brand-name">Teach_Learn</span></div>
+      <div class="account">
+        <button id="signInBtn" class="btn btn-ghost" type="button">Sign In</button>
+        <div id="userBox" class="user-box" hidden>
+          <span id="avatar" class="avatar" aria-hidden="true"></span>
+          <span id="userEmail" class="user-email"></span>
+          <button id="signOutBtn" class="btn btn-ghost" type="button">Sign Out</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap filters">
+      <input id="search" type="search" placeholder="Search subject, name or city" aria-label="Search listings" autocomplete="off">
+      <div class="tabs" role="group" aria-label="Filter by role">
+        <button type="button" class="tab" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="tab" data-filter="teacher" aria-pressed="false">Teachers</button>
+        <button type="button" class="tab" data-filter="student" aria-pressed="false">Students</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="loading" class="state"><span class="spinner"></span><p>Loading listings…</p></div>
+    <div id="empty" class="state" hidden>
+      <h2 id="emptyTitle"></h2>
+      <p id="emptyText"></p>
+      <button id="retryBtn" class="btn btn-ghost" type="button" hidden>Try again</button>
+    </div>
+    <div id="cards" class="cards"></div>
+  </main>
+
+  <button id="postBtn" class="btn btn-primary fab" type="button">+ Post Listing</button>
+
+  <!-- Sign in -->
+  <dialog id="authModal" class="sheet" aria-labelledby="authTitle">
+    <div class="sheet-head">
+      <h2 id="authTitle">Sign In / Sign Up</h2>
+      <button type="button" class="close" data-close aria-label="Close">&times;</button>
+    </div>
+
+    <form id="emailForm" novalidate>
+      <p class="muted">We'll email you a 6-digit code. No password needed.</p>
+      <label>Email
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </label>
+      <p class="error" id="emailError" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">Send Code</button>
+    </form>
+
+    <form id="otpForm" novalidate hidden>
+      <p class="muted">Enter the code sent to <strong id="sentTo"></strong></p>
+      <label>6-digit code
+        <input id="otp" class="otp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••">
+      </label>
+      <p class="error" id="otpError" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">Verify &amp; Sign In</button>
+      <div class="row between">
+        <button id="changeEmailBtn" class="btn btn-link" type="button">Change email</button>
+        <button id="resendBtn" class="btn btn-link" type="button" disabled>Resend in 60s</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Create / edit listing -->
+  <dialog id="listingModal" class="sheet" aria-labelledby="listingTitle">
+    <div class="sheet-head">
+      <h2 id="listingTitle">Post Listing</h2>
+      <button type="button" class="close" data-close aria-label="Close">&times;</button>
+    </div>
+    <form id="listingForm" novalidate>
+      <fieldset class="choice">
+        <legend>I am a</legend>
+        <label><input type="radio" name="role" value="teacher" checked><span>Teacher</span></label>
+        <label><input type="radio" name="role" value="student"><span>Student</span></label>
+      </fieldset>
+      <label>Full name *<input name="full_name" type="text" maxlength="80" autocomplete="name" required></label>
+      <label>Subject *<input name="subject" type="text" maxlength="80" placeholder="e.g. Mathematics" required></label>
+      <label>Rate / budget<input name="rate" type="text" maxlength="40" placeholder="e.g. Rs 1,500/hour"></label>
+      <label>Mode
+        <select name="mode">
+          <option value="Online">Online</option>
+          <option value="In-Person">In-Person</option>
+          <option value="Both">Both</option>
+        </select>
+      </label>
+      <label>City<input name="city" type="text" maxlength="60" autocomplete="address-level2"></label>
+      <label>Bio<textarea name="bio" rows="4" maxlength="600" placeholder="Experience, goals, availability…"></textarea></label>
+      <label>Contact *<input name="contact" type="text" maxlength="120" placeholder="Phone, email or link" required></label>
+      <p class="muted small">Your contact is visible to everyone, including visitors who are not signed in.</p>
+      <p class="error" id="listingError" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">Publish</button>
+    </form>
+  </dialog>
+
+  <!-- Delete confirmation -->
+  <dialog id="confirmModal" class="sheet" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Delete this listing?</h2>
+    <p id="confirmText" class="muted"></p>
+    <div class="row">
+      <button type="button" class="btn btn-ghost grow" data-close>Cancel</button>
+      <button id="confirmDeleteBtn" type="button" class="btn btn-danger grow">Delete</button>
+    </div>
+  </dialog>
+
+  <div id="toasts" class="toasts" popover="manual" aria-live="polite"></div>
+
+  <noscript><p class="state">Please enable JavaScript to use Teach_Learn.</p></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
