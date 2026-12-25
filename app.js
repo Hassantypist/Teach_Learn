@@ -2,7 +2,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 /* ===================== PASTE YOUR VALUES HERE ===================== */
 const SUPABASE_URL = 'https://bvqxxksrzjqefeysystc.supabase.co';
-const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_KEY'; // anon / publishable key. NEVER service_role
+const SUPABASE_ANON_KEY = 'sb_publishable_uicdqGyNLqa8fsn1dYS7ZA_NfOI4iqq'; // anon / publishable key. NEVER service_role
 /* ================================================================== */
 
 // Optional: also keep the "waiting for code" marker (email + time) in a cookie.
