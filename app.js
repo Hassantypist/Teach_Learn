@@ -3,8 +3,8 @@
 
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const SUPABASE_URL = "YOUR_SUPABASE_URL";       // Copy from your current app.js
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY"; // Copy from your current app.js
+const SUPABASE_URL = "https://bvqxxksrzjqefeysystc.supabase.co";       // Copy from your current app.js
+const SUPABASE_ANON_KEY = "sb_publishable_uicdqGyNLqa8fsn1dYS7ZA_NfOI4iqq"; // Copy from your current app.js
 
 export const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
